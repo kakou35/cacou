@@ -1,0 +1,32 @@
+<Window
+    x:Class="BARBATOS.Desktop.MiniMode.MiniOrbWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:BARBATOS.Desktop.MiniMode.Controls">
+
+    <!-- Window transparente 320x320 (hitbox pour RadialMenu), orb 140 au centre -->
+    <Grid Width="320" Height="320" Background="Transparent">
+        <!-- Zone orb centrée -->
+        <Grid Width="140" Height="140" HorizontalAlignment="Center" VerticalAlignment="Center"
+              x:Name="OrbContainer" PointerPressed="Orb_PointerPressed"
+              PointerReleased="Orb_PointerReleased" PointerMoved="Orb_PointerMoved"
+              Tapped="Orb_Tapped" DoubleTapped="Orb_DoubleTapped"
+              PointerEntered="Orb_PointerEntered" PointerExited="Orb_PointerExited">
+
+            <controls:OrbControl x:Name="Orb" LogoSource="ms-appx:///Assets/07_Logo_Transparent_1600.png"/>
+
+            <!-- Label état en dessous -->
+            <TextBlock x:Name="StateLabel" Text="" FontSize="10" Opacity="0.7"
+                       HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,-20"
+                       Foreground="#00E5FF" FontFamily="Consolas"/>
+        </Grid>
+
+        <!-- RadialMenu - caché par défaut, visible au hover -->
+        <controls:RadialMenu x:Name="RadialMenu" Visibility="Collapsed" IsHitTestVisible="False"/>
+
+        <!-- CircularProgress pour impression -->
+        <controls:CircularProgress x:Name="PrintProgress" Width="160" Height="160"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                                   Visibility="Collapsed"/>
+    </Grid>
+</Window>

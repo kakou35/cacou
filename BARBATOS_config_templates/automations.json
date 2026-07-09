@@ -1,0 +1,11 @@
+[
+  {
+    "id": "Rule_PrintFinished_Notify",
+    "name": "Fin impression → Capture photo & Diagnostic Vision",
+    "triggerEvent": "PrintFinished",
+    "condition": "data != null",
+    "action": "NotifySuccessAndVisionDiagnostic",
+    "permissions": 2,
+    "riskLevel": 2
+  }
+]

@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1050" width="1000" height="1050">
+  <rect width="1000" height="1050" fill="#ffffff"/>
+
+  <defs>
+    <style>
+      .title { font-family: Arial, Helvetica, sans-serif; font-size: 32px; font-weight: 700; fill: #1e3a8a; }
+      .headerText { font-family: Arial, Helvetica, sans-serif; font-size: 16px; font-weight: 700; fill: #1e3a8a; }
+      .boxText { font-family: Arial, Helvetica, sans-serif; font-size: 14px; font-weight: 500; fill: #1e3a8a; text-anchor: middle; dominant-baseline: middle; }
+      .box { fill: #dbeafe; stroke: #1e3a8a; stroke-width: 1.5; }
+      .headerBox { fill: #dbeafe; stroke: #1e3a8a; stroke-width: 1.5; }
+      .arrow { stroke: #1e3a8a; stroke-width: 2; fill: none; }
+      .footer { font-family: Arial, Helvetica, sans-serif; font-size: 13px; fill: #6b7280; }
+    </style>
+    <marker id="arrowDown" markerWidth="10" markerHeight="8" refX="5" refY="7" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L5,7 L10,0 Z" fill="#1e3a8a"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="500" y="60" text-anchor="middle" class="title">BARBATOS Architecture v3.0</text>
+
+  <!-- Layer 1: USER INTERFACES -->
+  <g id="layer1">
+    <rect x="50" y="90" width="900" height="36" rx="6" class="headerBox"/>
+    <text x="62" y="113" class="headerText">1. USER INTERFACES</text>
+
+    <rect x="50" y="138" width="287" height="52" rx="8" class="box"/>
+    <text x="193.5" y="164" class="boxText">WinUI 3 Desktop</text>
+
+    <rect x="357" y="138" width="287" height="52" rx="8" class="box"/>
+    <text x="500.5" y="164" class="boxText">iPhone PWA</text>
+
+    <rect x="664" y="138" width="287" height="52" rx="8" class="box"/>
+    <text x="807.5" y="164" class="boxText">Voice</text>
+  </g>
+
+  <line x1="500" y1="202" x2="500" y2="228" class="arrow" marker-end="url(#arrowDown)"/>
+
+  <!-- Layer 2: COMMUNICATION -->
+  <g id="layer2">
+    <rect x="50" y="240" width="900" height="36" rx="6" class="headerBox"/>
+    <text x="62" y="263" class="headerText">2. COMMUNICATION</text>
+
+    <rect x="50" y="288" width="440" height="52" rx="8" class="box"/>
+    <text x="270" y="314" class="boxText">gRPC + REST API</text>
+
+    <rect x="510" y="288" width="440" height="52" rx="8" class="box"/>
+    <text x="730" y="314" class="boxText">WebSocket</text>
+  </g>
+
+  <line x1="500" y1="352" x2="500" y2="378" class="arrow" marker-end="url(#arrowDown)"/>
+
+  <!-- Layer 3: BARBATOS CORE -->
+  <g id="layer3">
+    <rect x="50" y="390" width="900" height="36" rx="6" class="headerBox"/>
+    <text x="62" y="413" class="headerText">3. BARBATOS CORE (.NET 8)</text>
+
+    <rect x="50" y="438" width="213" height="52" rx="8" class="box"/>
+    <text x="156.5" y="464" class="boxText">Router</text>
+
+    <rect x="279" y="438" width="213" height="52" rx="8" class="box"/>
+    <text x="385.5" y="464" class="boxText">Planner</text>
+
+    <rect x="508" y="438" width="213" height="52" rx="8" class="box"/>
+    <text x="614.5" y="464" class="boxText">Dispatcher</text>
+
+    <rect x="737" y="438" width="213" height="52" rx="8" class="box"/>
+    <text x="843.5" y="464" class="boxText">Security Manager</text>
+
+    <rect x="50" y="502" width="287" height="52" rx="8" class="box"/>
+    <text x="193.5" y="528" class="boxText">Memory Engine</text>
+
+    <rect x="357" y="502" width="287" height="52" rx="8" class="box"/>
+    <text x="500.5" y="528" class="boxText">LLM Manager</text>
+
+    <rect x="664" y="502" width="287" height="52" rx="8" class="box"/>
+    <text x="807.5" y="528" class="boxText">Event Bus</text>
+  </g>
+
+  <line x1="500" y1="566" x2="500" y2="592" class="arrow" marker-end="url(#arrowDown)"/>
+
+  <!-- Layer 4: MODULES -->
+  <g id="layer4">
+    <rect x="50" y="604" width="900" height="36" rx="6" class="headerBox"/>
+    <text x="62" y="627" class="headerText">4. MODULES</text>
+
+    <rect x="50" y="652" width="287" height="52" rx="8" class="box"/>
+    <text x="193.5" y="678" class="boxText">Voice System</text>
+
+    <rect x="357" y="652" width="287" height="52" rx="8" class="box"/>
+    <text x="500.5" y="678" class="boxText">Workshop Control</text>
+
+    <rect x="664" y="652" width="287" height="52" rx="8" class="box"/>
+    <text x="807.5" y="678" class="boxText">Camera/Vision</text>
+
+    <rect x="50" y="716" width="287" height="52" rx="8" class="box"/>
+    <text x="193.5" y="742" class="boxText">Automation Engine</text>
+
+    <rect x="357" y="716" width="287" height="52" rx="8" class="box"/>
+    <text x="500.5" y="742" class="boxText">Windows Module</text>
+
+    <rect x="664" y="716" width="287" height="52" rx="8" class="box"/>
+    <text x="807.5" y="742" class="boxText">File Manager</text>
+  </g>
+
+  <line x1="500" y1="780" x2="500" y2="806" class="arrow" marker-end="url(#arrowDown)"/>
+
+  <!-- Layer 5: HARDWARE -->
+  <g id="layer5">
+    <rect x="50" y="818" width="900" height="36" rx="6" class="headerBox"/>
+    <text x="62" y="841" class="headerText">5. HARDWARE</text>
+
+    <rect x="50" y="866" width="168" height="52" rx="8" class="box"/>
+    <text x="134" y="892" class="boxText">3D Printers</text>
+
+    <rect x="233" y="866" width="168" height="52" rx="8" class="box"/>
+    <text x="317" y="892" class="boxText">Laser Engravers</text>
+
+    <rect x="416" y="866" width="168" height="52" rx="8" class="box"/>
+    <text x="500" y="892" class="boxText">Webcam USB</text>
+
+    <rect x="599" y="866" width="168" height="52" rx="8" class="box"/>
+    <text x="683" y="892" class="boxText">Mercusys MC510</text>
+
+    <rect x="782" y="866" width="168" height="52" rx="8" class="box"/>
+    <text x="866" y="892" class="boxText">PC</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="500" y="975" text-anchor="middle" class="footer">Data flow: Top → Bottom • Modular architecture for BARBATOS AI system</text>
+</svg>
