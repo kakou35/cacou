@@ -1,0 +1,95 @@
+syntax = "proto3";
+
+package barbatos;
+
+option csharp_namespace = "BARBATOS.Shared.Grpc";
+
+// Service principal pour envoyer des commandes texte
+service CommandService {
+  rpc SendCommand (CommandRequest) returns (CommandResponse);
+}
+
+// Service d'écoute et d'envoi d'événements temps réel (ex: EventBus)
+service EventService {
+  rpc SubscribeEvents (Empty) returns (stream EventMessage);
+  rpc PublishEvent (EventMessage) returns (Empty);
+}
+
+// Service de contrôle vocal
+service VoiceControlService {
+  rpc ToggleListening (Empty) returns (VoiceStateResponse);
+  rpc SetVoiceState (VoiceStateRequest) returns (VoiceStateResponse);
+  rpc SpeakText (SpeakRequest) returns (SpeakResponse);
+}
+
+// Service de contrôle d'atelier (imprimantes 3D, caméras, laser)
+service WorkshopService {
+  rpc GetPrintersStatus (Empty) returns (PrintersStatusResponse);
+  rpc GetCameraStream (CameraStreamRequest) returns (stream CameraFrame);
+  rpc TriggerYoloAnalysis (Empty) returns (YoloAnalysisResponse);
+}
+
+// Messages génériques
+message Empty {}
+
+message CommandRequest {
+  string text_command = 1;
+}
+
+message CommandResponse {
+  string reply = 2;
+  bool success = 3;
+  string action_taken = 4;
+}
+
+message EventMessage {
+  string event_type = 1;
+  string payload = 2;
+  string priority = 3;
+  int64 timestamp = 4;
+}
+
+message VoiceStateRequest {
+  string state = 1; // IDLE, LISTENING, THINKING, SPEAKING, ERROR
+}
+
+message VoiceStateResponse {
+  string current_state = 1;
+  bool is_listening = 2;
+}
+
+message SpeakRequest {
+  string text = 1;
+}
+
+message SpeakResponse {
+  bool success = 1;
+}
+
+message PrinterState {
+  string name = 1;
+  string status = 2; // Printing, Idle, Error
+  float progress = 3; // 0.0 to 100.0
+  float nozzle_temp = 4;
+  float bed_temp = 5;
+}
+
+message PrintersStatusResponse {
+  repeated PrinterState printers = 1;
+}
+
+message CameraStreamRequest {
+  string camera_id = 1;
+}
+
+message CameraFrame {
+  bytes frame_bytes = 1;
+  int64 timestamp = 2;
+}
+
+message YoloAnalysisResponse {
+  bool spaghetti_detected = 1;
+  bool print_finished = 2;
+  float confidence = 3;
+  string raw_json = 4;
+}

@@ -1,0 +1,24 @@
+{
+  "miniMode": {
+    "position": {
+      "x": 1580,
+      "y": 740
+    },
+    "minimizeToMiniMode": true,
+    "alwaysOnTop": true
+  },
+  "voice": {
+    "wakeWord": "BARBATOS",
+    "wakeWordSensitivity": 0.7,
+    "voiceConfirmationTimeout": 10
+  },
+  "workshop": {
+    "octoprintEndpoint": "http://192.168.1.100/api",
+    "octoprintKey": "OCTOKEY123",
+    "moonrakerEndpoint": "http://192.168.1.101"
+  },
+  "security": {
+    "isSafeMode": true,
+    "defaultRiskLevel": 0
+  }
+}
